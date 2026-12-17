@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ziyovuddin — Portfolio</title>
+<meta name="description" content="Ziyovuddin — UI/UX Designer, Graphic Designer, Web Developer.">
+
+<style>
+/* ============================================================
+   1. O'ZGARUVCHILAR (faqat ruxsat etilgan ranglar)
+   ============================================================ */
+:root{
+  --bg:      #2B010B;   /* Background */
+  --dark:    #540012;   /* To'q qizil */
+  --mid:     #8F001A;   /* O'rta qizil */
+  --bright:  #D4193C;   /* Yorqin qizil */
+  --light:   #FF6B7A;   /* Och qizil */
+  --text:    #FFE7EA;   /* Matn */
+  --line:    rgba(255,231,234,.12);
+  --soft:    rgba(255,231,234,.06);
+}
+
+/* ============================================================
+   2. ASOS
+   ============================================================ */
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  background-color:var(--bg);
+  color:var(--text);
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+              "Helvetica Neue", Arial, sans-serif;
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* Fon uchun yumshoq qizil nurlar */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(62% 50% at 8% 0%,  rgba(143,0,26,.55), transparent 70%),
+    radial-gradient(52% 45% at 96% 6%, rgba(212,25,60,.24), transparent 70%),
+    radial-gradient(95% 62% at 50% 112%, rgba(84,0,18,.92), transparent 70%);
+}
+
+main{ position:relative; z-index:1; }
+
+::selection{ background:var(--bright); color:var(--text); }
+
+/* ============================================================
+   3. NAVBAR
+   ============================================================ */
+.nav{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:13px 20px;
+  background:rgba(43,1,11,.55);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--text);
+  text-decoration:none;
+  white-space:nowrap;
+}
+.logo::before{
+  content:'';
+  width:10px; height:10px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--light), var(--bright));
+  box-shadow:0 0 14px rgba(255,107,122,.9);
+}
+
+.nav-right{ display:flex; align-items:center; gap:20px; }
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  list-style:none;
+}
+.nav-links a{
+  position:relative;
+  color:rgba(255,231,234,.72);
+  text-decoration:none;
+  font-size:13.5px;
+  font-weight:500;
+  letter-spacing:.02em;
+  transition:color .25s ease;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0; bottom:-6px;
+  width:0; height:1.5px;
+  background:var(--light);
+  transition:width .3s cubic-bezier(.2,.8,.2,1);
+}
+.nav-links a:hover{ color:var(--text); }
+.nav-links a:hover::after{ width:100%; }
+
+/* "Available for work" badge */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 13px;
+  border-radius:999px;
+  border:1px solid rgba(255,107,122,.35);
+  background:rgba(212,25,60,.14);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--text);
+  white-space:nowrap;
+}
+.badge .dot{
+  width:6px; height:6px;
+  border-radius:50%;
+  background:var(--light);
+  animation:pulse 2.2s infinite;
+}
+@keyframes pulse{
+  0%   { box-shadow:0 0 0 0 rgba(255,107,122,.7); }
+  70%  { box-shadow:0 0 0 8px rgba(255,107,122,0); }
+  100% { box-shadow:0 0 0 0 rgba(255,107,122,0); }
+}
+
+/* Burger (mobil) */
+.burger{
+  display:none;
+  width:38px; height:38px;
+  border-radius:11px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--text);
+  font-size:16px;
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  transition:background .3s, border-color .3s;
+}
+.burger:hover{ background:rgba(212,25,60,.28); border-color:rgba(255,107,122,.45); }
+
+@media (max-width:900px){
+  .burger{ display:flex; }
+  .badge{ font-size:9.5px; padding:6px 10px; }
+  .nav-links{
+    position:absolute;
+    top:100%; left:0; right:0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    background:rgba(43,1,11,.97);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--line);
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:max-height .35s ease, opacity .3s ease;
+  }
+  .nav-links.open{ max-height:340px; opacity:1; }
+  .nav-links li{ border-bottom:1px solid rgba(255,231,234,.06); }
+  .nav-links li:last-child{ border-bottom:none; }
+  .nav-links a{ display:block; padding:14px 20px; font-size:15px; }
+  .nav-links a::after{ display:none; }
+}
+
+/* ============================================================
+   4. HERO
+   ============================================================ */
+.hero{
+  max-width:1240px;
+  margin:0 auto;
+  min-height:100vh;
+  padding:110px 20px 70px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:52px;
+  align-items:center;
+}
+@media (min-width:900px){
+  .hero{
+    grid-template-columns:1.05fr .95fr;
+    gap:64px;
+    padding:130px 40px 90px;
+  }
+}
+
+/* --- Chap tomon --- */
+.hero-left{ animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both; }
+
+.label{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:7px 15px;
+  margin-bottom:24px;
+  border-radius:999px;
+  border:1px solid rgba(255,107,122,.28);
+  background:rgba(212,25,60,.12);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--light);
+}
+.label::before{
+  content:'';
+  width:16px; height:1px;
+  background:var(--light);
+}
+
+.hero-title{
+  font-size:clamp(2.15rem, 8vw, 4.3rem);
+  font-weight:900;
+  line-height:1.02;
+  letter-spacing:-.035em;
+  margin-bottom:20px;
+}
+.hero-title .accent{
+  background:linear-gradient(120deg, var(--light), var(--bright));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* Aylanib turadigan pill */
+.pill-row{
+  display:flex;
+  align-items:center;
+  min-height:56px;
+  margin-bottom:30px;
+}
+.pill{
+  display:inline-block;
+  padding:12px 26px;
+  border-radius:999px;
+  font-size:clamp(1rem, 3.6vw, 1.25rem);
+  font-weight:700;
+  letter-spacing:.01em;
+  color:var(--text);
+  background:linear-gradient(135deg, var(--bright), var(--mid));
+  box-shadow:
+    0 16px 42px -16px rgba(212,25,60,.95),
+    inset 0 1px 0 rgba(255,231,234,.28);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s ease;
+  will-change:transform, opacity;
+}
+.pill.flip{
+  transform:translateY(-14px) scale(.92);
+  opacity:0;
+}
+
+/* Tugmalar */
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-bottom:36px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px 30px;
+  border-radius:999px;
+  font-size:14.5px;
+  font-weight:700;
+  text-decoration:none;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),
+             box-shadow .3s ease,
+             background .3s ease,
+             border-color .3s ease;
+}
+.btn-solid{
+  background:linear-gradient(135deg, var(--bright), var(--mid));
+  color:var(--text);
+  box-shadow:0 18px 46px -18px rgba(212,25,60,1);
+}
+.btn-solid:hover{
+  transform:translateY(-3px);
+  box-shadow:0 26px 56px -18px rgba(212,25,60,1);
+}
+.btn-ghost{
+  border:1px solid rgba(255,231,234,.28);
+  color:var(--text);
+}
+.btn-ghost:hover{
+  transform:translateY(-3px);
+  background:rgba(255,231,234,.08);
+  border-color:rgba(255,231,234,.5);
+}
+
+.hero-foot{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(255,231,234,.5);
+}
+.hero-foot::before{
+  content:'';
+  width:34px; height:1px;
+  background:rgba(255,107,122,.65);
+}
+.hero-foot .sep{ color:var(--light); }
+
+/* --- O'ng tomon: arch shaklidagi rasm --- */
+.hero-right{
+  display:flex;
+  justify-content:center;
+  animation:riseIn 1s cubic-bezier(.2,.8,.2,1) .15s both;
+}
+
+.photo-frame{
+  position:relative;
+  width:min(400px, 84vw);
+  aspect-ratio:4/5;
+  border-radius:999px 999px 26px 26px;   /* arch: tepa yarim doira */
+  overflow:hidden;
+  border:1px solid rgba(255,231,234,.16);
+  box-shadow:
+    0 52px 92px -42px rgba(212,25,60,.78),
+    inset 0 0 72px rgba(43,1,11,.62);
+  animation:floaty 7s ease-in-out infinite;
+}
+
+/* YANGI: foydalanuvchi rasmi */
+.photo-img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;            /* arch ramkani to'liq qoplaydi */
+  object-position:center;      /* yuz markazda qoladi */
+}
+
+/* Yumshoq qizil overlay — rasm dizaynga moslashishi uchun (olib tashlash mumkin) */
+.photo-frame::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(80% 60% at 80% 18%, rgba(255,107,122,.22), transparent 62%),
+    linear-gradient(180deg, rgba(43,1,11,0) 55%, rgba(43,1,11,.55) 100%);
+}
+
+.float-label{
+  position:absolute;
+  left:16px; bottom:16px;
+  z-index:2;
+  padding:8px 15px;
+  border-radius:999px;
+  border:1px solid rgba(255,231,234,.2);
+  background:rgba(43,1,11,.72);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--text);
+  animation:floaty 5s ease-in-out .6s infinite;
+}
+
+@keyframes floaty{
+  0%,100%{ transform:translateY(0); }
+  50%    { transform:translateY(-10px); }
+}
+@keyframes riseIn{
+  from{ opacity:0; transform:translateY(28px); }
+  to  { opacity:1; transform:none; }
+}
+
+/* ============================================================
+   5. ESHIKLAR BO'LIMI
+   ============================================================ */
+.doors{
+  position:relative;
+  z-index:1;
+  max-width:1240px;
+  margin:0 auto;
+  padding:40px 20px 110px;
+}
+
+.doors-title{
+  text-align:center;
+  font-size:clamp(1.65rem, 5.4vw, 3.1rem);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:-.035em;
+  margin-bottom:12px;
+}
+.doors-title .accent{
+  background:linear-gradient(120deg, var(--light), var(--bright));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.doors-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:22px;
+  margin-top:54px;
+}
+@media (min-width:760px){
+  .doors-grid{
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+}
+
+/* Bitta eshik (tashqi ramka) */
+.door{
+  position:relative;
+  display:block;
+  width:100%;
+  height:clamp(320px, 44vw, 470px);
+  padding:11px;
+  border:1px solid rgba(255,231,234,.10);
+  border-radius:999px 999px 22px 22px;
+  background:var(--bg);
+  box-shadow:inset 0 0 44px rgba(84,0,18,.85);
+  cursor:pointer;
+  perspective:1500px;
+  transition:border-color .5s ease, box-shadow .5s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.door:hover,
+.door:focus-visible{
+  border-color:rgba(255,107,122,.38);
+  box-shadow:
+    0 42px 84px -44px rgba(212,25,60,.95),
+    inset 0 0 54px rgba(84,0,18,.95);
+  outline:none;
+}
+
+/* Eshik paneli — hover'da biroz ochiladi */
+.door-panel{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  width:100%;
+  height:100%;
+  padding:26px 16px 30px;
+  border-radius:999px 999px 12px 12px;
+  background-color:var(--door);
+  background-image:linear-gradient(160deg,
+      rgba(255,231,234,.16) 0%,
+      rgba(43,1,11,.50) 52%,
+      rgba(43,1,11,.78) 100%);
+  box-shadow:inset 0 0 64px rgba(43,1,11,.55);
+  transform-origin:left center;
+  transition:transform .68s cubic-bezier(.2,.8,.2,1),
+             box-shadow .68s ease;
+  will-change:transform;
+}
+.door:hover .door-panel,
+.door:focus-visible .door-panel{
+  transform:rotateY(-26deg);
+  box-shadow:
+    16px 12px 48px rgba(43,1,11,.88),
+    inset 0 0 64px rgba(43,1,11,.4);
+}
+
+/* Eshik raqami */
+.door-num{
+  position:absolute;
+  top:44px; left:50%;
+  transform:translateX(-50%);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.34em;
+  color:rgba(255,231,234,.55);
+}
+
+/* Oltin (rose-gold) tutqich */
+.door-handle{
+  position:absolute;
+  right:24px; top:58%;
+  width:11px; height:56px;
+  border-radius:999px;
+  background:linear-gradient(180deg, var(--text), var(--light) 45%, var(--bright));
+  box-shadow:
+    0 0 20px rgba(255,107,122,.55),
+    inset 0 0 6px rgba(43,1,11,.55);
+  transition:box-shadow .45s ease;
+}
+.door:hover .door-handle,
+.door:focus-visible .door-handle{
+  box-shadow:
+    0 0 32px rgba(255,107,122,.95),
+    inset 0 0 6px rgba(43,1,11,.5);
+}
+
+/* Eshik plastinkasi (nomi) */
+.door-plate{
+    color: white;
+  padding:10px 18px;
+  border-radius:999px;
+  border:1px solid rgba(255,231,234,.3);
+  background:rgba(43,1,11,.5);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+/* ============================================================
+   6. ESHIK ICHIDAGI SAHIFA (to'liq sahifa)
+   ============================================================ */
+.door-view{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(72% 52% at 12% 0%, rgba(143,0,26,.62), transparent 70%),
+    radial-gradient(60% 50% at 92% 8%, rgba(212,25,60,.22), transparent 70%);
+  overflow-y:auto;
+  overflow-x:hidden;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(26px);
+  transition:opacity .45s ease,
+             transform .55s cubic-bezier(.2,.8,.2,1),
+             visibility .45s;
+  -webkit-overflow-scrolling:touch;
+}
+.door-view.open{
+  opacity:1;
+  visibility:visible;
+  transform:none;
+}
+
+.dv-inner{
+  max-width:1080px;
+  margin:0 auto;
+  min-height:100%;
+  padding:26px 20px 52px;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Yuqori qator: orqaga + kategoriya */
+.dv-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:44px;
+}
+
+.back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 19px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--text);
+  font-size:13px;
+  font-weight:600;
+  font-family:inherit;
+  cursor:pointer;
+  transition:background .3s, border-color .3s, transform .3s;
+}
+.back-btn:hover{
+  background:rgba(212,25,60,.26);
+  border-color:rgba(255,107,122,.5);
+  transform:translateX(-3px);
+}
+
+.dv-cat{
+  padding:7px 15px;
+  border-radius:999px;
+  border:1px solid rgba(255,107,122,.3);
+  background:rgba(212,25,60,.12);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--light);
+}
+
+/* Loyiha bloki */
+.project{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+.project.fade{
+  animation:pIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes pIn{
+  from{ opacity:0; transform:translateY(22px); }
+  to  { opacity:1; transform:none; }
+}
+
+/* JUDA KATTA loyiha nomi */
+.project-title{
+  font-size:clamp(2.5rem, 12.5vw, 6.8rem);
+  font-weight:900;
+  line-height:.94;
+  letter-spacing:-.045em;
+  text-transform:uppercase;
+  background:linear-gradient(180deg, var(--text) 0%, var(--light) 55%, var(--bright) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  word-break:break-word;
+}
+
+/* Kichik sarlavhalar */
+.p-block h2{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:13px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--light);
+}
+.p-block h2::before{
+  content:'';
+  width:22px; height:1px;
+  background:rgba(255,107,122,.7);
+}
+
+.p-block p{
+  max-width:70ch;
+  font-size:clamp(1rem, 2.4vw, 1.15rem);
+  line-height:1.75;
+  color:rgba(255,231,234,.78);
+}
+
+/* Ustun tomonlari ro'yxati */
+.checks{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.checks li{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 17px;
+  border-radius:14px;
+  border:1px solid rgba(255,231,234,.07);
+  background:rgba(255,231,234,.035);
+  font-size:clamp(.95rem, 2.2vw, 1.05rem);
+  color:rgba(255,231,234,.9);
+  transition:background .3s, border-color .3s, transform .3s;
+}
+.checks li:hover{
+  background:rgba(212,25,60,.17);
+  border-color:rgba(255,107,122,.35);
+  transform:translateX(4px);
+}
+.check{
+  flex:0 0 auto;
+  display:grid;
+  place-items:center;
+  width:23px; height:23px;
+  border-radius:50%;
+  font-size:12px;
+  font-weight:900;
+  color:var(--text);
+  background:linear-gradient(135deg, var(--light), var(--bright));
+  box-shadow:0 0 15px rgba(255,107,122,.45);
+}
+
+/* Katta CTA tugma */
+.cta-btn{
+  align-self:flex-start;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:18px 38px;
+  border-radius:999px;
+  font-size:16px;
+  font-weight:800;
+  text-decoration:none;
+  color:var(--text);
+  background:linear-gradient(135deg, var(--bright), var(--mid));
+  box-shadow:
+    0 24px 56px -20px rgba(212,25,60,1),
+    inset 0 1px 0 rgba(255,231,234,.22);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+}
+.cta-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:
+    0 32px 68px -20px rgba(212,25,60,1),
+    inset 0 1px 0 rgba(255,231,234,.3);
+}
+.cta-btn:active{ transform:translateY(-1px) scale(.985); }
+
+/* Navigatsiya: ← [1/3] → */
+.dv-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-top:52px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+}
+
+.arrow{
+  display:grid;
+  place-items:center;
+  width:56px; height:56px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--text);
+  font-size:19px;
+  font-family:inherit;
+  cursor:pointer;
+  transition:background .3s, border-color .3s, transform .3s;
+}
+.arrow:hover{
+  background:rgba(212,25,60,.36);
+  border-color:rgba(255,107,122,.5);
+  transform:scale(1.07);
+}
+.arrow:active{ transform:scale(.94); }
+
+.dv-mid{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+.counter{
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.24em;
+  color:rgba(255,231,234,.65);
+  font-variant-numeric:tabular-nums;
+}
+.dots{ display:flex; gap:8px; }
+.dots .dot{
+  width:7px; height:7px;
+  border-radius:50%;
+  background:rgba(255,231,234,.22);
+  cursor:pointer;
+  transition:width .35s cubic-bezier(.2,.8,.2,1),
+             background .35s ease;
+}
+.dots .dot.active{
+  width:26px;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--light), var(--bright));
+}
+
+@media (max-width:600px){
+  .dv-inner{ padding:20px 18px 40px; }
+  .dv-head{ margin-bottom:32px; }
+  .project{ gap:28px; }
+  .dv-controls{ margin-top:38px; padding-top:22px; }
+  .arrow{ width:50px; height:50px; font-size:17px; }
+  .cta-btn{ width:100%; justify-content:center; }
+}
+
+/* Harakatni kamaytirish */
+@media (prefers-reduced-motion:reduce){
+  *{ animation-duration:.01ms !important; animation-iteration-count:1 !important;
+     transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Fon nurlari -->
+<div class="bg" aria-hidden="true"></div>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="nav" id="nav">
+  <a href="#home" class="logo">Ziyovuddin</a>
+
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#" data-door="uiux">ESLAT BOT</a></li>
+      <li><a href="#" data-door="graphic">ADMIN BOT</a></li>
+      <li><a href="#" data-door="web">YASHIL SAVAT</a></li>
+      <li><a href="https://t.me/ziyovuddin" target="_blank" rel="noopener">Contact</a></li>
+    </ul>
+
+    <span class="badge"><i class="dot"></i>MY PARTFOLIO</span>
+  </div>
+
+  <button class="burger" id="burger" aria-label="Menyu">☰</button>
+</nav>
+
+<main>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" id="home">
+
+    <!-- Chap tomon -->
+    <div class="hero-left">
+      <span class="label">Independent Freelancer</span>
+
+      <!-- Katta sarlavha -->
+      <h1 class="hero-title">
+        Salom, men <span class="accent">Ziyovuddin</span>.<br>mening loyhalarim
+      </h1>
+
+      <!-- Aylanib turadigan pill (har 2 soniyada almashadi) -->
+      <div class="pill-row">
+        <span class="pill" id="rolePill">ESLAT BOT</span>
+      </div>
+
+      <!-- Tugmalar -->
+      <div class="hero-actions">
+        <a href="#doors" class="btn btn-solid">Loyhalarni ko'rish</a>
+        <a href="#doors" class="btn btn-ghost">Mening loyhalarim</a>
+      </div>
+
+      <!-- Pastki label -->
+      <p class="hero-foot">
+        MENING TANLANGAN LOYHALARIM <span class="sep">•</span> ASLIDA LOYHALARIM KO'PROQ
+      </p>
+    </div>
+
+    <!-- O'ng tomon: arch shaklidagi rasm -->
+    <div class="hero-right">
+      <div class="photo-frame">
+
+        <!-- FOYDALANUVCHI RASMI -->
+        <!-- Rasmni index.html yoniga "rasm.jpg" nomi bilan qo'ying -->
+        <img src="./image.png"
+             alt="Ziyovuddin"
+             class="photo-img"
+             loading="eager">
+
+        <!-- Suzuvchi label -->
+        <span class="float-label">My zone</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       ESHIKLAR BO'LIMI
+       ============================================================ -->
+  <section class="doors" id="doors">
+    <h2 class="doors-title">
+      <span class="accent">Eshiklar</span> ortida mojiza bor! 
+    </h2>
+
+    <div class="doors-grid">
+
+      <!-- Eshik 1 — UI/UX Design -->
+      <button class="door" data-door="uiux" style="--door:#8F001A"
+              aria-label="UI/UX Design eshigi">
+        <span class="door-panel">
+          <span class="door-num">01</span>
+          <span class="door-handle"></span>
+          <span class="door-plate">ESLAT BOT</span>
+        </span>
+      </button>
+
+      <!-- Eshik 2 — Graphic Design -->
+      <button class="door" data-door="graphic" style="--door:#540012"
+              aria-label="Graphic Design eshigi">
+        <span class="door-panel">
+          <span class="door-num">02</span>
+          <span class="door-handle"></span>
+          <span class="door-plate">ADMIN BOT</span>
+        </span>
+      </button>
+
+      <!-- Eshik 3 — Web Development -->
+      <button class="door" data-door="web" style="--door:#D4193C"
+              aria-label="Web Development eshigi">
+        <span class="door-panel">
+          <span class="door-num">03</span>
+          <span class="door-handle"></span>
+          <span class="door-plate">YASHIL SAVAT</span>
+        </span>
+      </button>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     ESHIK ICHIDAGI SAHIFA (to'liq sahifa)
+     ============================================================ -->
+<section class="door-view" id="doorView" aria-hidden="true">
+  <div class="dv-inner">
+
+    <!-- Yuqori qator: orqaga + kategoriya -->
+    <div class="dv-head">
+      <button class="back-btn" id="backBtn">← Orqaga / Eshiklarga qaytish</button>
+      <span class="dv-cat" id="dvCat">ESLAT BOT</span>
+    </div>
+
+    <!-- Loyiha bloki -->
+    <article class="project" id="project">
+
+      <!-- 1. JUDA KATTA loyiha nomi -->
+      <h1 class="project-title" id="projectTitle">ESLAT BOT</h1>
+
+      <!-- 2. Nimalar qila oladi -->
+      <div class="p-block">
+        <h2>Nimalar qila oladi</h2>
+        <p id="projectDesc">—</p>
+      </div>
+
+      <!-- 3. Ustun tomonlari -->
+      <div class="p-block">
+        <h2>Ustun tomonlari</h2>
+        <ul class="checks" id="projectChecks"></ul>
+      </div>
+
+      <!-- 4. Katta CTA tugma -->
+      <a class="cta-btn" id="projectCta" href="#" target="_blank" rel="noopener">
+        🤖 Botni ochish
+      </a>
+
+    </article>
+
+    <!-- Navigatsiya: ← [1/3] → -->
+    <div class="dv-controls">
+      <button class="arrow" id="prevBtn" aria-label="Oldingi loyiha">←</button>
+
+      <div class="dv-mid">
+        <div class="counter" id="counter">1 / 2</div>
+        <div class="dots" id="dots"></div>
+      </div>
+
+      <button class="arrow" id="nextBtn" aria-label="Keyingi loyiha">→</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   MA'LUMOTLAR — barcha loyihalar shu yerda
+   ============================================================ */
+const DATA = {
+
+  /* ---------- UI/UX Design eshigi ---------- */
+  uiux: {
+    name: "ESLAT BOT",
+    projects: [
+      {
+        name: "ESLAT BOT",
+        desc: "Eslatma qo'yish, vaqt tanlash, vazifalarni boshqarish. Har bir eslatma 3 qadamda yaratiladi va siz belgilagan vaqtda eslatib turadi.",
+        features: [
+          "3 qadamda eslatma",
+          "Tushunarli interfeys",
+          "Tez ishlaydi"
+        ],
+        cta: { label: "🤖 Botni ochish", href: "https://t.me/eslatziyovuddin_bot" }
+      },
+      {
+        name: "ESLAT BOT - qanday foydalanish kerak",
+        desc: "Botga kun tartibingizni berasiz u har safar o'sha vaqtda sizga eslatadi.",
+        features: [
+          "Ishlaringizni tartibga keltiring",
+          "Sizga o'zi namuna beradi foydalanish uchun",
+          "Shunchaki startni bosasiz bo'ldi"
+        ],
+        cta: { label: "🌐 To'lliq ma'lumot uchun bosing", href: "https://eslat-bot-sayt.vercel.app" }
+      }
+    ]
+  },
+
+  /* ---------- Graphic Design eshigi ---------- */
+  graphic: {
+    name: "ADMIN BOT",
+    projects: [
+      {
+        name: "ADMIN BOT",
+        desc: "Hammmasi tushunarli va aniq, sodda interface.",
+        features: [
+          "Ish qabul qilish osson",
+          "Bot darhol adminga ishni yuboradi",
+          "Telegramga mos"
+        ],
+        cta: { label: "🤖 Botni ochish", href: "https://t.me/botbekziyovuddin_bot" }
+      },
+      {
+        name: "ADMIN BOT - qanday foydalanish kerak",
+        desc: "Kirib startni bosing va nima, qanday ishni hohlashingizni yozib qoldiring.",
+        features: [
+          "Hech qanday xatolar bo'lamydi.",
+          "Tez va aniq.",
+          "Telegramda shunchaki qidirish yetarli."
+        ],
+        cta: { label: "🌐 To'lliq ma'lumot uchun bosing", href: "https://admin-bot-prizintatsiasi-1.onrender.com" }
+      }
+    ]
+  },
+
+  /* ---------- Web Development eshigi ---------- */
+  web: {
+    name: "YASHIL SAVAT",
+    projects: [
+      {
+        name: "YASHIL SAVAT",
+        desc: "3 eshik, loyiha sahifalari, bog'lanish. Aynan shu sayt — tez, yengil va to'liq responsiv.",
+        features: [
+          "Tez",
+          "Responsive",
+          "Zamonaviy dizayn"
+        ],
+        cta: { label: "🤖 Botni ochish", href: "https://ziyovuddin.uz" }
+      },
+      {
+        name: "YASHIL SAVAT",
+        desc: "Bot haqida ma'lumot, boshlash tugmasi. Bir sahifada bot nima qilishini tushuntiradi va to'g'ridan-to'g'ri botga olib o'tadi.",
+        features: [
+          "Bir qarashda tushunarli",
+          "Botga to'g'ridan-to'g'ri o'tadi"
+        ],
+        cta: { label: "🌐 To'lliq ma'lumot uchun bosing", href: "https://t.me/eslat_bot" }
+      }
+    ]
+  }
+};
+
+/* ============================================================
+   1) HERO — aylanib turadigan pill (har 2 soniyada)
+   ============================================================ */
+(function heroPill(){
+  const roles = ["ESLAT BOT", "ADMIN BOT", "YASHIL SAVAT"];
+  const pill  = document.getElementById("rolePill");
+  let index   = 0;
+
+  setInterval(() => {
+    pill.classList.add("flip");                 // tashqariga chiqadi
+    setTimeout(() => {
+      index = (index + 1) % roles.length;
+      pill.textContent = roles[index];
+      pill.classList.remove("flip");            // qaytib kiradi
+    }, 350);
+  }, 2000);
+})();
+
+/* ============================================================
+   2) NAVBAR — mobil menyu
+   ============================================================ */
+(function navbar(){
+  const burger   = document.getElementById("burger");
+  const navLinks = document.getElementById("navLinks");
+
+  burger.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+
+  // Havolaga bosilganda menyuni yopish
+  navLinks.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") navLinks.classList.remove("open");
+  });
+})();
+
+/* ============================================================
+   3) ESHIK SAHIFASI — logika
+   ============================================================ */
+(function doorSystem(){
+  const doorView   = document.getElementById("doorView");
+  const projectEl  = document.getElementById("project");
+  const titleEl    = document.getElementById("projectTitle");
+  const descEl     = document.getElementById("projectDesc");
+  const checksEl   = document.getElementById("projectChecks");
+  const ctaEl      = document.getElementById("projectCta");
+  const counterEl  = document.getElementById("counter");
+  const dotsEl     = document.getElementById("dots");
+  const catEl      = document.getElementById("dvCat");
+
+  const backBtn = document.getElementById("backBtn");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  let currentDoor  = null;
+  let currentIndex = 0;
+
+  /* --- Joriy loyihani chizish --- */
+  function render(){
+    const door = DATA[currentDoor];
+    const item = door.projects[currentIndex];
+
+    catEl.textContent   = door.name;
+    titleEl.textContent = item.name;
+    descEl.textContent  = item.desc;
+
+    // Ustun tomonlari (✅ checkmark bilan)
+    checksEl.innerHTML = item.features
+      .map(f => `<li><span class="check">&#10003;</span><span>${f}</span></li>`)
+      .join("");
+
+    // CTA tugma — haqiqiy <a href>
+    ctaEl.textContent = item.cta.label;
+    ctaEl.href        = item.cta.href;
+
+    // Hisoblagich
+    counterEl.textContent = (currentIndex + 1) + " / " + door.projects.length;
+
+    // Nuqtalar
+    dotsEl.innerHTML = door.projects
+      .map((_, i) =>
+        `<span class="dot${i === currentIndex ? " active" : ""}" data-i="${i}"></span>`
+      )
+      .join("");
+
+    // Animatsiyani qayta ishga tushirish
+    projectEl.classList.remove("fade");
+    void projectEl.offsetWidth;   // reflow
+    projectEl.classList.add("fade");
+  }
+
+  /* --- Eshikni ochish --- */
+  function openDoor(key){
+    if (!DATA[key]) return;
+    currentDoor  = key;
+    currentIndex = 0;
+    render();
+
+    doorView.classList.add("open");
+    doorView.setAttribute("aria-hidden", "false");
+    doorView.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  }
+
+  /* --- Eshikni yopish --- */
+  function closeDoor(){
+    doorView.classList.remove("open");
+    doorView.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  /* --- Oldingi / keyingi --- */
+  function go(step){
+    if (!currentDoor) return;
+    const total  = DATA[currentDoor].projects.length;
+    currentIndex = (currentIndex + step + total) % total;
+    render();
+  }
+
+  /* --- Hodisalar --- */
+  // Har bir [data-door] (nav havolalari + eshiklar)
+  document.querySelectorAll("[data-door]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      openDoor(el.dataset.door);
+    });
+  });
+
+  backBtn.addEventListener("click", closeDoor);
+  prevBtn.addEventListener("click", () => go(-1));
+  nextBtn.addEventListener("click", () => go(1));
+
+  // Nuqtalarga bosish
+  dotsEl.addEventListener("click", (e) => {
+    const dot = e.target.closest(".dot");
+    if (!dot) return;
+    currentIndex = Number(dot.dataset.i);
+    render();
+  });
+
+  // Klaviatura: ← → va Esc
+  document.addEventListener("keydown", (e) => {
+    if (!doorView.classList.contains("open")) return;
+    if (e.key === "Escape")      closeDoor();
+    if (e.key === "ArrowLeft")   go(-1);
+    if (e.key === "ArrowRight")  go(1);
+  });
+})();
+</script>
+
+</body>
+</html>
